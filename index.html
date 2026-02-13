@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Doris Wambui 💖</title>
+    <!--
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    VALENTINE'S PROPOSAL WEBSITE - CUSTOMIZATION GUIDE
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    1. PHOTOS: 
+       Replace the src attributes in the <div class="gallery"> section.
+    
+    2. MUSIC: 
+       Replace 'music.mp3' in the <audio> tag with your own audio file or URL.
+    
+    3. WHATSAPP:
+       Update the 'phoneNumber' variable in the <script> section.
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    -->
+    <style>
+        :root {
+            --pink-light: #ffdeeb;
+            --pink-main: #ff85a1;
+            --pink-dark: #f6416c;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.8);
+            --shadow: rgba(255, 133, 161, 0.2);
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Dancing+Script:wght@700&family=Indie+Flower&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #ffdeeb, #f9f9f9, #ffc2d1, #ffffff);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow-x: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Splash Screen */
+        #splash {
+            position: fixed;
+            inset: 0;
+            background: var(--pink-light);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s;
+            cursor: pointer;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #splash.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .splash-icon {
+            font-size: 80px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-30px);
+            }
+
+            60% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* Main Container */
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border-radius: 35px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 15px 50px var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            position: relative;
+            z-index: 10;
+        }
+
+        .intro-text {
+            font-size: 1.05rem;
+            color: #7d5a5a;
+            margin-bottom: 15px;
+            min-height: 3.5rem;
+            line-height: 1.5;
+            font-weight: 300;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: var(--pink-dark);
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+
+        /* Polaroid Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+            padding: 10px;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 10px 10px 25px 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid #eee;
+        }
+
+        .polaroid img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border: 1px solid #f9f9f9;
+        }
+
+        .img-placeholder {
+            display: none;
+            width: 100%;
+            aspect-ratio: 1;
+            background: #f0f0f0;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #ccc;
+        }
+
+        .polaroid.broken img {
+            display: none;
+        }
+
+        .polaroid.broken .img-placeholder {
+            display: flex;
+        }
+
+        .polaroid p {
+            font-family: 'Indie Flower', cursive;
+            font-size: 0.9rem;
+            margin-top: 8px;
+            color: #555;
+        }
+
+        .polaroid:nth-child(1) {
+            transform: rotate(0deg);
+        }
+
+        .polaroid:nth-child(2) {
+            transform: rotate(0deg);
+        }
+
+        .polaroid:nth-child(3) {
+            transform: rotate(0deg);
+        }
+
+        .polaroid:nth-child(4) {
+            transform: rotate(0deg);
+        }
+
+        .polaroid:hover {
+            transform: scale(1.1) rotate(0deg) !important;
+            z-index: 20;
+        }
+
+        /* Reasons Area */
+        .reasons-container {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 20px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #reasonText {
+            font-size: 1rem;
+            color: var(--pink-dark);
+            font-weight: 400;
+            font-style: italic;
+            transition: opacity 0.5s ease;
+        }
+
+        /* Buttons Responsive */
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            min-height: 60px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .btn-yes {
+            background: var(--pink-dark);
+            color: white;
+            box-shadow: 0 8px 20px rgba(246, 65, 108, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        .btn-no {
+            background: var(--white);
+            color: #999;
+            border: 1px solid #ddd;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 8px 20px rgba(246, 65, 108, 0.3);
+            }
+
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 12px 25px rgba(246, 65, 108, 0.5);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 8px 20px rgba(246, 65, 108, 0.3);
+            }
+        }
+
+        .counter-area {
+            font-size: 0.85rem;
+            color: #aaa;
+            margin-top: 15px;
+            font-style: italic;
+            min-height: 1.2rem;
+        }
+
+        /* Overlay */
+        .success-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 1s cubic-bezier(0.19, 1, 0.22, 1);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .success-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Animations */
+        .heart,
+        .emoji-float {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            animation: floatUp 3s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0) rotate(var(--tr));
+                opacity: 0;
+            }
+        }
+
+        .cursor-heart {
+            position: fixed;
+            pointer-events: none;
+            font-size: 15px;
+            z-index: 200;
+            animation: fadeOut 1s forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                transform: translate(var(--mx), var(--my)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 380px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .intro-text {
+                font-size: 0.95rem;
+            }
+
+            .polaroid p {
+                font-size: 0.8rem;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Refined Read My Heart Button */
+        .letter-btn {
+            background: linear-gradient(135deg, #ff85a1, #f6416c);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 30px auto;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border: none;
+            box-shadow: 0 10px 25px rgba(246, 65, 108, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .letter-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(45deg);
+            transition: 0.5s;
+            opacity: 0;
+        }
+
+        .letter-btn:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(246, 65, 108, 0.4);
+        }
+
+        .letter-btn:hover::after {
+            left: 100%;
+            opacity: 1;
+        }
+
+        .letter-btn:active {
+            transform: translateY(-2px);
+        }
+
+        .letter-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(255, 235, 243, 0.85);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(20px);
+            padding: 20px;
+            transition: all 0.5s ease;
+            overflow-y: auto;
+            /* Allow scrolling if letter is too tall */
+        }
+
+        .letter-modal.active {
+            display: flex;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            width: 320px;
+            height: 220px;
+            background: transparent;
+            perspective: 1000px;
+        }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background-color: #ff85a1;
+            box-shadow: 0 10px 30px rgba(246, 65, 108, 0.2);
+            border-radius: 0 0 10px 10px;
+        }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 110px solid #ff6b8d;
+            transform-origin: top;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 4;
+            filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.1));
+        }
+
+        /* Wax Seal */
+        .seal {
+            position: absolute;
+            top: 85px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: #f6416c;
+            border-radius: 50%;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2), inset 0 0 10px rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .envelope-wrapper.open .seal {
+            transform: translateX(-50%) translateY(-100px) scale(0);
+            opacity: 0;
+        }
+
+        .pocket {
+            position: absolute;
+            bottom: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid #ffb3c6;
+            border-right: 160px solid #ffb3c6;
+            border-bottom: 110px solid #ff8ea7;
+            z-index: 3;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .letter {
+            position: absolute;
+            bottom: 5px;
+            width: 90%;
+            left: 5%;
+            height: 100%;
+            background: white;
+            background-image:
+                linear-gradient(rgba(240, 240, 240, 0.5) 1px, transparent 1px),
+                radial-gradient(circle, #fff 90%, #fdfdfd 100%);
+            background-size: 100% 30px, 100% 100%;
+            padding: 30px 25px;
+            transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+            z-index: 2;
+            overflow-y: auto;
+            border-radius: 5px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            transform: translateY(0);
+        }
+
+        /* Active states for animation */
+        .envelope-wrapper.open .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-wrapper.open .letter {
+            transform: translateY(0);
+            /* Remove the large translation that caused clipping */
+            height: 80vh;
+            max-height: 650px;
+            width: 380px;
+            position: fixed;
+            /* Take it out of original wrapper context for centering */
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .letter-content {
+            font-family: 'Indie Flower', cursive;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #444;
+            white-space: pre-line;
+            margin-top: 10px;
+            flex-grow: 1;
+            /* Allow content to grow */
+        }
+
+        .letter h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: var(--pink-dark);
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 1px dashed var(--pink-light);
+            padding-bottom: 10px;
+            flex-shrink: 0;
+        }
+
+        .close-btn {
+            background: transparent;
+            color: var(--pink-dark);
+            border: 2px solid var(--pink-light);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 20px auto 0;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: fit-content;
+        }
+
+        .close-btn:hover {
+            background: var(--pink-light);
+            transform: translateY(-2px);
+        }
+
+        .close-envelope {
+            display: none !important;
+            /* Hide old X button completely */
+        }
+
+        @media (max-width: 450px) {
+            .envelope-wrapper {
+                width: 280px;
+                height: 190px;
+            }
+
+            .flap {
+                border-left: 140px solid transparent;
+                border-right: 140px solid transparent;
+                border-top: 95px solid #ff6b8d;
+            }
+
+            .pocket {
+                border-left: 140px solid #ffb3c6;
+                border-right: 140px solid #ffb3c6;
+                border-bottom: 95px solid #ff8ea7;
+            }
+
+            .envelope-wrapper.open .letter {
+                width: 92vw;
+                height: 85vh;
+                max-height: none;
+                /* Let it grow more on mobile */
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                padding: 30px 20px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="splash" onclick="startExperience()">
+        <div class="splash-icon">💌</div>
+        <h2 style="font-family: 'Dancing Script'; font-size: 2.5rem; color: var(--pink-dark); margin-top: 15px;">A
+            letter for Doris...</h2>
+        <p style="color: #7d5a5a; margin-top: 10px;">(Tap to open Boboo)</p>
+    </div>
+
+    <div class="container" id="mainCard">
+        <p class="intro-text" id="introText"></p>
+        <h1 id="mainHeading">Hi Mamaaaa, will you be my Valentine? 💖</h1>
+
+        <div class="gallery">
+            <div class="polaroid">
+                <img src="image1.jpg" alt="Solo Shot" onerror="this.parentElement.classList.add('broken')">
+                <div class="img-placeholder">📸</div>
+                <p>Simply Gorgeous 😍</p>
+            </div>
+            <div class="polaroid">
+                <img src="image2.jpg" alt="Laughing candid" onerror="this.parentElement.classList.add('broken')">
+                <div class="img-placeholder">📸</div>
+                <p>That laugh! ✨</p>
+            </div>
+            <div class="polaroid">
+                <img src="image3.jpg" alt="A photo of us" onerror="this.parentElement.classList.add('broken')">
+                <div class="img-placeholder">📸</div>
+                <p>My Favorite US 💘</p>
+            </div>
+            <div class="polaroid">
+                <img src="image4.jpg" alt="Special memory" onerror="this.parentElement.classList.add('broken')">
+                <div class="img-placeholder">📸</div>
+                <p>Our Memory lane 💖</p>
+            </div>
+        </div>
+
+        <div class="reasons-container">
+            <p id="reasonText">Thinking of all the reasons why I'm lucky...</p>
+        </div>
+
+        <div class="buttons-container">
+            <button class="btn btn-yes" onclick="handleYes()">Yes 💕</button>
+            <button class="btn btn-no" id="noBtn">No 🙈</button>
+        </div>
+
+        <div class="counter-area" id="counterText"></div>
+
+        <button class="letter-btn" onclick="openLetter()">
+            <span>Read My Heart</span> 📩
+        </button>
+    </div>
+
+    <div class="letter-modal" id="letterModal">
+        <div class="envelope-wrapper" id="envelopeWrapper">
+            <button class="close-envelope" onclick="closeLetter(event)">×</button>
+            <div class="envelope">
+                <div class="flap"></div>
+                <div class="seal">❤️</div>
+                <div class="pocket"></div>
+                <div class="letter">
+                    <h3>My Dearest Doris,</h3>
+                    <div class="letter-content" id="letterBody"></div>
+
+                    <p
+                        style="font-family: 'Dancing Script'; font-size: 1.5rem; color: var(--pink-dark); text-align: right; margin-top: 20px;">
+                        Forever Yours, <br> Boboo ❤️</p>
+
+                    <button class="close-btn" onclick="closeLetter(event)">Close Heart 💖</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="success-overlay" id="successScreen">
+        <div style="font-size: 100px;">💘</div>
+        <h2 style="font-family: 'Dancing Script'; font-size: 3rem; color: var(--pink-dark);">Yay Mamaa! I knew you'd say
+            yes, Boboo. 💘</h2>
+        <p style="margin-top: 20px; color: #7d5a5a; font-size: 1.1rem;">Sending you all my love... 💌</p>
+    </div>
+
+    <script>
+        // CONFIGURATION
+        const phoneNumber = "254123456789"; // Change to your actual WhatsApp number
+        const name = "Doris Wambui";
+        const nickname1 = "Boboo";
+        const nickname2 = "Mamaa";
+        const messageText = `I said YES 💖 Happy Valentine’s ${nickname2} 😘 — ${nickname1}`;
+
+        const letterText = `My beautiful Mamaa,
+
+Happy Valentine's Day! 💖 I wish more than anything that I could be with you today. I know you're busy at work, and you know how deep I am in my exams... but please know my heart is right there with you every second.
+
+Every single day I spend with you feels like a gift. You have this incredible way of making everything around you feel lighter and so much more meaningful.
+
+It's tough being apart today, but I'm holding onto the thought of the end of the month (or very early next month!) when we finally get to see each other. I'm counting down the seconds until I can hold your hand again.
+
+I want you to be mine, not just for a season, but for forever. I promise to cherish you every step of the way.
+
+You are my everything, Boboo.`;
+
+        const reasons = [
+            "You have the most beautiful soul 💖",
+            "You make every moment better ✨",
+            "Your laugh is my favorite song 🎵",
+            "I love the way you care 🌸",
+            "You're my best friend and my everything 💘",
+            "There's no one like you, Boboo 🌟"
+        ];
+
+        let reasonIdx = 0;
+
+        function cycleReasons() {
+            const el = document.getElementById('reasonText');
+            el.style.opacity = 0;
+            setTimeout(() => {
+                el.innerText = reasons[reasonIdx];
+                el.style.opacity = 1;
+                reasonIdx = (reasonIdx + 1) % reasons.length;
+            }, 500);
+        }
+
+        // EXPERIENCE START (Audio + Typewriter)
+        function startExperience() {
+            document.getElementById('splash').classList.add('hidden');
+            const audio = document.getElementById('bgMusic');
+            audio.play().catch(e => console.log("Audio play blocked"));
+
+            // Start Typewriter
+            typeWriter();
+
+            // Start Reasons cycle
+            setInterval(cycleReasons, 4000);
+            cycleReasons();
+        }
+
+        // LOVE LETTER ENVELOPE LOGIC
+        function openLetter() {
+            const modal = document.getElementById('letterModal');
+            const wrapper = document.getElementById('envelopeWrapper');
+            modal.style.display = 'flex';
+
+            setTimeout(() => {
+                wrapper.classList.add('open');
+                // Give the flap time to open before typing starts
+                setTimeout(() => {
+                    typeLetter();
+                }, 800);
+            }, 100);
+        }
+
+        function closeLetter(e) {
+            if (e) e.stopPropagation();
+            const wrapper = document.getElementById('envelopeWrapper');
+            const modal = document.getElementById('letterModal');
+
+            wrapper.classList.remove('open');
+            setTimeout(() => {
+                modal.style.display = 'none';
+                j = 0; // Reset typing index
+                document.getElementById('letterBody').innerHTML = '';
+            }, 600);
+        }
+
+        let j = 0;
+        function typeLetter() {
+            const letterBody = document.getElementById('letterBody');
+            if (j < letterText.length) {
+                letterBody.innerHTML += letterText.charAt(j);
+                j++;
+                setTimeout(typeLetter, 30);
+            }
+        }
+
+        // TYPEWRITER EFFECT (Main Intro)
+        const introElement = document.getElementById('introText');
+        const introMessage = `Hey ${nickname2} 💕\n${nickname1}, ${name} — you have a way of making everything feel lighter.`;
+        let i = 0;
+
+        function typeWriter() {
+            if (i < introMessage.length) {
+                introElement.innerHTML += introMessage.charAt(i).replace('\n', '<br>');
+                i++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+
+        // NO BUTTON EVASION (Mobile & Desktop)
+        const noBtn = document.getElementById('noBtn');
+        const counterArea = document.getElementById('counterText');
+        let attempts = 0;
+        const sarcasm = ["Nice try! 😏", "Still thinking? 🙈", "At this point, it's a YES 😂", "Too slow, Boboo! 🏃‍♀️"];
+
+        function moveBtn(e) {
+            attempts++;
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+            const newX = Math.random() * maxX;
+            const newY = Math.random() * maxY;
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${newX}px`;
+            noBtn.style.top = `${newY}px`;
+            noBtn.style.zIndex = '999';
+
+            counterArea.innerText = `${sarcasm[Math.floor(Math.random() * sarcasm.length)]} (Attempts: ${attempts})`;
+        }
+
+        noBtn.addEventListener('mouseover', moveBtn);
+        noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveBtn(); });
+
+        // INTERACTIVE EMOJIS (Sprout on click)
+        document.addEventListener('click', (e) => {
+            if (e.target.tagName === 'BUTTON') return;
+            const emojis = ['💋', '🌸', '💘', '💖', '✨'];
+            spawnEmoji(e.clientX, e.clientY, emojis[Math.floor(Math.random() * emojis.length)]);
+        });
+
+        function spawnEmoji(x, y, char) {
+            const el = document.createElement('div');
+            el.className = 'emoji-float';
+            el.innerText = char;
+            el.style.left = x + 'px';
+            el.style.top = y + 'px';
+            el.style.fontSize = Math.random() * 20 + 20 + 'px';
+
+            const tx = (Math.random() - 0.5) * 200;
+            const ty = -(Math.random() * 200 + 100);
+            const tr = (Math.random() - 0.5) * 360;
+
+            el.style.setProperty('--tx', `${tx}px`);
+            el.style.setProperty('--ty', `${ty}px`);
+            el.style.setProperty('--tr', `${tr}deg`);
+
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 3000);
+        }
+
+        // CURSOR TRAIL
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.1) return;
+            const heart = document.createElement('div');
+            heart.className = 'cursor-heart';
+            heart.innerText = '❤️';
+            heart.style.left = e.clientX + 'px';
+            heart.style.top = e.clientY + 'px';
+            heart.style.color = `hsl(${Math.random() * 20 + 340}, 100%, 70%)`;
+
+            const mx = (Math.random() - 0.5) * 50;
+            const my = (Math.random() - 0.5) * 50;
+            heart.style.setProperty('--mx', `${mx}px`);
+            heart.style.setProperty('--my', `${my}px`);
+
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 1000);
+        });
+
+        // YES HANDLER
+        function handleYes() {
+            document.getElementById('successScreen').classList.add('active');
+            for (let j = 0; j < 60; j++) {
+                setTimeout(() => {
+                    spawnEmoji(Math.random() * window.innerWidth, window.innerHeight, '💖');
+                }, j * 50);
+            }
+            setTimeout(() => {
+                const encodedMsg = encodeURIComponent(messageText);
+                window.location.href = `https://wa.me/${phoneNumber}?text=${encodedMsg}`;
+            }, 3000);
+        }
+
+        // DYNAMIC TAB TITLE
+        window.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                document.title = "Open your heart... ❤️";
+            } else {
+                document.title = "Doris Wambui 💖";
+            }
+        });
+
+    </script>
+</body>
+
+</html>
